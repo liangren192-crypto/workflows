@@ -1,0 +1,27 @@
+name: Build Predixy ARM64
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout predixy source
+        run: git clone -b 1.0.5 https://github.com/joyieldInc/predixy.git
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Compile for ARM64
+        run: |
+          docker run --rm --platform linux/arm64 \
+            -v ${{ github.workspace }}/predixy:/src \
+            centos:7 \
+            bash -c "yum install -y gcc-c++ make && cd /src && make"
+
+      - name: Upload binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: predixy-arm64
+          path: predixy/src/predixy
