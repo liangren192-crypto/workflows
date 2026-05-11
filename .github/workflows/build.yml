@@ -17,8 +17,8 @@ jobs:
         run: |
           docker run --rm --platform linux/arm64 \
             -v ${{ github.workspace }}/predixy:/src \
-            centos:7 \
-            bash -c "yum install -y gcc-c++ make && cd /src && make"
+            ubuntu:20.04 \
+            bash -c "apt-get update && apt-get install -y g++ make && cd /src && make"
 
       - name: Upload binary
         uses: actions/upload-artifact@v4
